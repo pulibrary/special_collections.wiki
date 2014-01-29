@@ -1,5 +1,6 @@
 Starter Notes
 ```
+> ssh systems@libweb-{env = dev|prod}.princeton.edu
 > sudo su - drupal
 > cd /var/www/apps/rbsc-{env = dev|prod}
 > git pull origin {branch-you-want-to-deploy}
