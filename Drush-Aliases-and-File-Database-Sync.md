@@ -1,4 +1,4 @@
-This should be put in the developer's local drush alias file. Typically located in ~/.drush/aliases.drushrc.php. A typical local development installation requires three aliases:
+This should be put in the developer's local drush alias file. Typically located in ~/.drush/aliases.drushrc.php. For these aliases to function on your location workstation via SSH you need to have valid public key stored int the /home/drupal/.ssh/authorized_keys files. This allows you to execute commands on the remote server via SSH.
 
 ## Local Development Site
 ```
