@@ -142,7 +142,7 @@ To use one of be the above shell aliases you need to invoke your local developme
 
 Copy current Development asset Files in sites/default/files to local site assets sites/default/files.
 ```
-> drush @rbsc-local pull-dev-rbsc-files
+> drush @rbsc-local pull-files-rbsc-dev
 You will destroy data from /Users/kevinreiss/Projects/rbsc/rbsc_drupal/sites/default/files and replace with data from drupal@rbsc-dev.princeton.edu:/var/www/apps/rbsc-dev/sites/default/files/
 Do you really want to continue? (y/n): y
 >
@@ -150,7 +150,7 @@ Do you really want to continue? (y/n): y
 
 Copy current Development Database to Local Dev Database
 ```
-drush @rbsc-local sync-rbsc-dev-database
+drush @rbsc-local sync-database-rbsc-dev
 
 You will destroy data in drupal_rbsc and replace with data from rbsc-dev.princeton.edu/drupal_rbsc_dev.
 
