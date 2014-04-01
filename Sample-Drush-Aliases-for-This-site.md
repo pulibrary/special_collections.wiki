@@ -25,6 +25,7 @@ $aliases['rbsc-local'] = array(
     ),
   ),
 );
+```
 
 ## Development Server
 ```
@@ -107,8 +108,30 @@ $aliases['rbsc-stage']  = array(
 ```
 
 ## Define Some Shortcuts
-These can be placed outside of an alias definition in the aliases.drushrc.php file. They could be perhaps be better named. To use one you need to invoke your local development aliases in the following fashion
+These can be placed outside of an alias definition in the aliases.drushrc.php file. They could be perhaps be better named. 
 
+```
+/* Pull Dev to Local */
+$options['shell-aliases']['pull-dev-rbsc-files'] = '!drush rsync @rbsc-dev:%files/ @rbsc-local:%files';
+$options['shell-aliases']['sync-rbsc-dev-database'] = '!drush sql-sync --no-cache @rbsc-dev @rbsc-local';
+
+/* Pull Staging to Local */
+$options['shell-aliases']['pull-stage-rbsc-files'] = '!drush rsync @rbsc-stage:%files/ @rbsc-local:%files';
+$options['shell-aliases']['sync-rbsc-stage-database'] = '!drush sql-sync --no-cache @rbsc-stage @rbsc-local';
+
+/* Pull Stage Content and Database to Dev */
+/* 
+   This first alias not working when run on local machine. Not sure why. Rsync bombs out when both
+   aliases are for remote servers
+*/
+$options['shell-aliases']['pull-stage-dev-rbsc-files'] = '!drush rsync @rbsc-stage:%files/ @rbsc-dev:%files';
+$options['shell-aliases']['sync-rbsc-stage-dev-database'] = '!drush sql-sync --no-cache @rbsc-stage @rbsc-dev';
+```
+
+## Example Alias Commands
+
+## Sync Files and Database content between sites
+To use one you need to invoke your local development aliases in the following fashion
 
 Copy current Development asset Files in sites/default/files to local site assets sites/default/files.
 ```
@@ -128,21 +151,4 @@ You might want to make a backup first, using the sql-dump command.
 
 Do you really want to continue? (y/n): y
 >
-```
-
-/* Pull Dev to Local */
-$options['shell-aliases']['pull-dev-rbsc-files'] = '!drush rsync @rbsc-dev:%files/ @rbsc-local:%files';
-$options['shell-aliases']['sync-rbsc-dev-database'] = '!drush sql-sync --no-cache @rbsc-dev @rbsc-local';
-
-/* Pull Staging to Local */
-$options['shell-aliases']['pull-stage-rbsc-files'] = '!drush rsync @rbsc-stage:%files/ @rbsc-local:%files';
-$options['shell-aliases']['sync-rbsc-stage-database'] = '!drush sql-sync --no-cache @rbsc-stage @rbsc-local';
-
-/* Pull Stage Content and Database to Dev */
-/* 
-   This first alias not working when run on local machine. Not sure why. Rsync bombs out when both
-   aliases are for remote servers
-*/
-$options['shell-aliases']['pull-stage-dev-rbsc-files'] = '!drush rsync @rbsc-stage:%files/ @rbsc-dev:%files';
-$options['shell-aliases']['sync-rbsc-stage-dev-database'] = '!drush sql-sync --no-cache @rbsc-stage @rbsc-dev';
 ```
