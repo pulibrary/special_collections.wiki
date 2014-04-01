@@ -130,8 +130,15 @@ $options['shell-aliases']['sync-rbsc-stage-dev-database'] = '!drush sql-sync --n
 
 ## Example Alias Commands
 
-## Sync Files and Database content between sites
-To use one you need to invoke your local development aliases in the following fashion
+The following will execute in the context of their alias definition.
+```
+> drush @rbsc-local status
+> drush @rbsc-stage cc
+> drush @rbsc-local dl ctools
+```
+
+## Example: Sync Files and Database content between sites
+To use one of be the above shell aliases you need to invoke your local development aliases in the following fashion. 
 
 Copy current Development asset Files in sites/default/files to local site assets sites/default/files.
 ```
