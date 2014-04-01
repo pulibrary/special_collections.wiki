@@ -1,5 +1,7 @@
 In order to connect to development and production application servers as the "drupal" user via SSH you should set up two new aliases in your ~/.ssh/config file. You should also decide which public/private keypair you want to use for this transcation. The public key will need to be entered in the "authorized keys" file at /home/drupal/.ssh/authorized keys on each server. 
 
+If you need to generate a new key, see https://help.github.com/articles/generating-ssh-keys. 
+
 ## Example .ssh/config aliases
 ```
 host drupal_libwebdev
