@@ -37,7 +37,7 @@ $aliases['rbsc-dev']  = array(
   'ssh-options' => '-o PasswordAuthentication=no -i /your-home-ssh-dir-path/.ssh/your-private-key',
   'path-aliases' => array(
     '%dump-dir' => '/var/www/backups/rbsc-dev/',
-    '%dump' => '/var/www/backups/rbsc-dev_sql_sync_dump.sql',
+    '%dump' => '/var/www/backups/rbsc-dev/rbsc-dev_sql_sync_dump.sql',
     '%sites' => '/var/www/apps/rbsc-dev/sites/',
     '%files' => 'sites/default/files',
   ),
@@ -77,7 +77,7 @@ $aliases['rbsc-stage']  = array(
   'ssh-options' => '-o PasswordAuthentication=no -i /your-home-directory-path/.ssh/your-private-key',
   'path-aliases' => array(
     '%dump-dir' => '/var/www/backups/rbsc-stage/',
-    '%dump' => '/var/www/backups/rbsc-stage_sql_sync_dump.sql',
+    '%dump' => '/var/www/backups/rbsc-stage/rbsc-stage_sql_sync_dump.sql',
     '%sites' => '/var/www/apps/rbsc-stage/sites/',
     '%files' => 'sites/default/files',
   ),
@@ -101,7 +101,7 @@ $aliases['rbsc-stage']  = array(
       'simulate' => '1',
     ),
     'rsync' => array (
-      'simulate' => '1',
+      'simulate' => '0',
     ),
   ),
 );
