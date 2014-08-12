@@ -107,42 +107,12 @@ $aliases['rbsc-stage']  = array(
 );
 ```
 
-## Define Some Shortcuts
-These can be placed outside of an alias definition in the aliases.drushrc.php file.  
-
-```
-/* Pull Dev to Local */
-$options['shell-aliases']['pull-files-rbsc-dev'] = '!drush rsync @rbsc-dev:%files/ @rbsc-local:%files';
-$options['shell-aliases']['sync-database-rbsc-dev'] = '!drush sql-sync --no-cache @rbsc-dev @rbsc-local';
-
-/* Pull Staging to Local */
-$options['shell-aliases']['pull-files-rbsc-stage'] = '!drush rsync @rbsc-stage:%files/ @rbsc-local:%files';
-$options['shell-aliases']['sync-database-rbsc-stage'] = '!drush sql-sync --no-cache @rbsc-stage @rbsc-local';
-
-/* Pull Stage Content and Database to Dev */
-/* 
-   This first alias not working when run on local machine. Not sure why. Rsync bombs out when both
-   aliases are for remote servers
-*/
-$options['shell-aliases']['pull-files-rbsc-stage-to-dev'] = '!drush rsync @rbsc-stage:%files/ @rbsc-dev:%files';
-$options['shell-aliases']['sync-database-rbsc-stage-to-dev'] = '!drush sql-sync --no-cache @rbsc-stage @rbsc-dev';
-```
-
-## Example Alias Commands
-
-The following will execute in the context of their alias definition.
-```
-> drush @rbsc-local status
-> drush @rbsc-stage cc
-> drush @rbsc-local dl ctools
-```
-
 ## Example: Sync Files and Database content between sites
-To use one of be the above shell aliases you need to invoke your local development aliases in the following fashion. 
+You can use the drush "rsync" and "sql-sync" commands to do so. 
 
-Copy current Development asset Files in sites/default/files to local site assets sites/default/files.
+Copy current Development asset Files in sites/default/files to local site assets sites/default/files. Please the trailing "/" on the remote site is important so the ssh user can find the correct path. 
 ```
-> drush @rbsc-local pull-files-rbsc-dev
+>  drush rsync @rbsc-dev:%files/ @rbsc-local:%files
 You will destroy data from /Users/kevinreiss/Projects/rbsc/rbsc_drupal/sites/default/files and replace with data from drupal@rbsc-dev.princeton.edu:/var/www/apps/rbsc-dev/sites/default/files/
 Do you really want to continue? (y/n): y
 >
@@ -150,7 +120,7 @@ Do you really want to continue? (y/n): y
 
 Copy current Development Database to Local Dev Database
 ```
-drush @rbsc-local sync-database-rbsc-dev
+> drush sql-sync @rbsc-dev @rbsc-local
 
 You will destroy data in drupal_rbsc and replace with data from rbsc-dev.princeton.edu/drupal_rbsc_dev.
 
